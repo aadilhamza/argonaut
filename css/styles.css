@@ -533,6 +533,82 @@ p { margin: 0 0 1em; color: var(--text-body); }
 }
 
 /* ============================================
+   Partners / Clients band
+   ============================================ */
+.partners {
+  background: var(--bg-soft);
+  padding: 120px 0;
+}
+.partners__lead {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+.partners__lead em {
+  display: block;
+  margin-top: 24px;
+  font-style: italic;
+  color: var(--navy-900);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.partners__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1080px;
+  margin: 56px auto 0;
+}
+.partner-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 36px 28px;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+.partner-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.partner-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+.partner-card:hover::before { transform: scaleX(1); }
+.partner-card__mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+.partner-card__name {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: var(--navy-900);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.35;
+}
+@media (max-width: 720px) {
+  .partners__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .partners__grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
    Fleet grid — Wisby-inspired gallery
    ============================================ */
 .fleet-gallery {
